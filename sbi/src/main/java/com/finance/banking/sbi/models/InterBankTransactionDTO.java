@@ -9,8 +9,8 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class AccountInfo {
-    private String accountID;
-    private String accountHolderName;
-    private double accountBalance;
+public class InterBankTransactionDTO {
+    private String senderAccountID;
+    private String receiverAccountID;
+    private double transactionAmount;
 }

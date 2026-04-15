@@ -13,4 +13,5 @@ public class User {
     private String accountID;
     private String accountHolderName;
     private double accountBalance;
+    private String bank;
 }

@@ -1,5 +1,6 @@
 package com.finance.banking.sbi.controllers;
 
+import com.finance.banking.sbi.models.InterBankTransactionDTO;
 import com.finance.banking.sbi.models.Transaction;
 import com.finance.banking.sbi.service.SBIService;
 import org.springframework.http.ResponseEntity;
@@ -22,5 +23,15 @@ public class SBIController {
     @PostMapping("/transaction")
     public ResponseEntity<String> transaction(@RequestBody Transaction transaction) {
         return ResponseEntity.ok(sbiService.transaction(transaction));
+    }
+
+    @PostMapping("/checkAccountExistenceAndDebit")
+    public ResponseEntity<String> checkAccountExistenceAndDebit(@RequestParam String accountID, @RequestParam double amount) {
+        return ResponseEntity.ok(sbiService.checkAccountExistenceAndDebit(accountID, amount));
+    }
+
+    @PostMapping("/interBankTransaction")
+    public ResponseEntity<String> interBankTransaction(@RequestBody InterBankTransactionDTO interBankTransactionDTO) {
+        return ResponseEntity.ok(sbiService.interBankTransaction(interBankTransactionDTO));
     }
 }
